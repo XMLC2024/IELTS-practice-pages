@@ -2924,10 +2924,10 @@ globalThis.AppDiagnosticBootstrap.install({"context":"reading","requiredResource
         @media (max-width: 980px) {
             body {
                 grid-template-rows: var(--header-height) auto minmax(0, 1fr) auto;
-                overflow: auto;
+                
             }
 
-            body[data-suite-mode="true"] {
+            body, body[data-suite-mode="true"], body[data-suite-mode="false"] {
                 height: auto;
                 min-height: 100vh;
                 min-height: 100dvh;
@@ -2937,7 +2937,7 @@ globalThis.AppDiagnosticBootstrap.install({"context":"reading","requiredResource
             .shell {
                 display: block;
                 overflow: visible;
-                padding-bottom: 0;
+                padding-bottom: calc(var(--footer-height) + env(safe-area-inset-bottom, 0px) + 16px);
             }
 
             #left,
@@ -2952,7 +2952,7 @@ globalThis.AppDiagnosticBootstrap.install({"context":"reading","requiredResource
             }
 
             .practice-footer {
-                position: sticky;
+                position: fixed; left: 0; right: 0; width: 100%; z-index: 40; background: #fff; padding-bottom: env(safe-area-inset-bottom, 0px);
                 bottom: 0;
             }
 
@@ -2960,7 +2960,7 @@ globalThis.AppDiagnosticBootstrap.install({"context":"reading","requiredResource
                 height: auto;
                 min-height: var(--footer-height);
                 flex-wrap: nowrap;
-                overflow: hidden;
+                overflow-x: auto; -webkit-overflow-scrolling: touch;;
             }
 
             .part-nav-section {
@@ -2983,7 +2983,7 @@ globalThis.AppDiagnosticBootstrap.install({"context":"reading","requiredResource
 
             .part-nav-section.active .part-nav-questions::-webkit-scrollbar {
                 display: none;
-            }
+            } #submit-btn { flex: 0 0 64px; width: 64px; }
         }
 
         @media (max-width: 480px) {
